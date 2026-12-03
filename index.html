@@ -1,0 +1,47 @@
+<!-- не пытайся копаться в этом говне... -->
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>тип кликер</title>
+        <!-- <link rel="stylesheet" href="main.css"> -->
+        
+    </head>
+
+    <body>
+        <h1>Кликай чмошник</h1>
+        <button class="knopka" id="mraz">сюда</button>
+        <h1 class="tojmraz">0</h1>
+        <br><br><br><h1>магаз</h1>
+        <p>мощнсть клика</p>
+        <p id="denge">щас нужн денег: 100</p>
+        <button class="knopka" id="kal">купить</button>
+        <br><br><p>пасивные денжки</p>
+        <p id="denge2">щас нужн денег: 1000</p>
+        <button class="knopka" id="kalofkal">купить</button>
+        <h1>казик</h1>
+        <p>сколько депнуть?</p>
+        <form id="forma" onsubmit="return false;">
+            <input id="ckokdepnyl" name="dep_kol" type="text">
+            <button class="knopka" id="depdepperedep">депнуть</button>
+            <select name="iks" id="kef">
+                <option value="2">x2</option>
+                <option value="5">x5</option>
+                <option value="10">x10</option>
+                <option value="100">x100</option>
+            </select>
+        </form>
+        <h1>кастомизация кнопок</h1>
+        <form id="castom" onsubmit="return false;">
+            <p>фон</p>
+            <input id="i-castom-fon" name="i_kastom_fon" type="text">
+            <button class="knopka" id="castom-fon">подтвердить</button>
+            <p>обводка</p>
+            <input id="i-castom-obvodka" name="i_kastom_obvodka" type="text">
+            <button class="knopka" id="castom-obvodka">подтвердить</button>
+        </form>
+
+    </body>
+
+    <script src="./main.js"></script>
+</html>
