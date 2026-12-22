@@ -15,31 +15,59 @@
         <br><br><br><h1>магаз</h1>
         <p>мощнсть клика</p>
         <p id="denge">щас нужн денег: 100</p>
+        <p id="lvl1">текущий уровень: 1</p>
         <button class="knopka" id="kal">купить</button>
         <br><br><p>пасивные денжки</p>
         <p id="denge2">щас нужн денег: 1000</p>
+        <p id="lvl2">текущий уровень: 1</p>
         <button class="knopka" id="kalofkal">купить</button>
         <h1>казик</h1>
         <p>сколько депнуть?</p>
         <form id="forma" onsubmit="return false;">
-            <input id="ckokdepnyl" name="dep_kol" type="text">
+            <input class="inpyt_" id="ckokdepnyl" name="dep_kol" type="text">
             <button class="knopka" id="depdepperedep">депнуть</button>
-            <select name="iks" id="kef">
+            <select class="inpyt_" name="iks" id="kef">
                 <option value="2">x2</option>
                 <option value="5">x5</option>
                 <option value="10">x10</option>
                 <option value="100">x100</option>
             </select>
         </form>
-        <h1>кастомизация кнопок</h1>
+        <h1>кастомизация</h1>
+        <p>в поля кастомизации можно вписывать цвета в формате hex или на словами на английском</p>
         <form id="castom" onsubmit="return false;">
-            <p>фон</p>
-            <input id="i-castom-fon" name="i_kastom_fon" type="text">
+            <p>фон кнопок</p>
+            <input class="inpyt_" id="i-castom-fon" name="i_kastom_fon" type="text">
             <button class="knopka" id="castom-fon">подтвердить</button>
-            <p>обводка</p>
-            <input id="i-castom-obvodka" name="i_kastom_obvodka" type="text">
+            <p>обводка кнопок</p>
+            <input class="inpyt_" id="i-castom-obv" name="i_kastom_obvodka" type="text">
             <button class="knopka" id="castom-obvodka">подтвердить</button>
+            <p>скругление краёв кнопок</p>
+            <!-- по какой-то неизвестной причине у двух предыдущих инпутов связанных с кастомизацией есть атрибут id хотя они им абсолютно не нужен. убирать мне его страшно, так что отсавлю от греха подальше -->
+            <!-- прошлый комментарий (который над этим) был написан некоторое кол-во времени назад от этого, так что уже не актуальный, но удалять я его не стал дабы в очередной раз подчеркнуть ущербность своего кода. так вот он уже не актуальный, т.к. инпутам все таки пригодились id чтобы менять цвет текста внутри них -->
+            <!-- я к слову уже не в первый раз id просто так делаю, на инпуте казика тоже бесполезный id (был до того, как я стал менять цвет текста) -->
+            <input class="inpyt_" id="i-castom-rad" name="i_kastom_radius" type="number">
+            <button class="knopka" id="castom-radius">подтвердить</button>
+            <p>фон</p>
+            <input class="inpyt_" id="i-castom-von" name="i_castom_von" type="text">
+            <button class="knopka" id="castom-von">подтвердить</button>
+            <p>цвет текста</p>
+            <input class="inpyt_" id="i-castom-text" name="i_castom_text" type="text">
+            <button class="knopka" id="castom-text">подтвердить</button>
+            <p>фон полей</p>
+            <input class="inpyt_" id="i-castom-fn" name="i_castom_fn" type="text">
+            <button class="knopka" id="castom-fn">подтвердить</button>
         </form>
+        <h1>темы</h1>
+        <p>обычные</p>
+        <button class="knopka" id="t-default">обычная</button>
+        <button class="knopka" id="t-dark">темная</button>
+        <button class="knopka" id="t-fire">огненная</button>
+        <button class="knopka" id="t-ocean">морская</button>
+        <button class="knopka" id="t-forest">лесная</button>
+        <!-- скоро... -->
+        <!-- <p id="nado">секретные</p>
+        <button class="knopka" id="sekret">получить доступ за 1000000</button> -->
 
     </body>
 

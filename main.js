@@ -4,6 +4,8 @@ let sychka = 0
 let mosh = 0
 let cena = 100
 let cena2 = 1000
+let lv1 = 1;
+let lv2 = 1;
 const knopka = document.querySelector('#mraz')
 const tekstik = document.querySelector('.tojmraz')
 const kal = document.querySelector('#kal')
@@ -20,6 +22,34 @@ const kef = document.querySelector('#kef')
 const castom = document.querySelector('#castom')
 const fon = document.querySelector('#castom-fon')
 const obv = document.querySelector('#castom-obvodka')
+const rad = document.querySelector('#castom-radius')
+const level1 = document.querySelector('#lvl1')
+const level2 = document.querySelector('#lvl2')
+let newlvl1 = document.createElement('p')
+let newlvl2 = document.createElement('p')
+const von = document.querySelector('#castom-von')
+const tekst = document.querySelector('#castom-text')
+const inpyt1 = document.querySelector('#i-castom-fon')
+const inpyt2 = document.querySelector('#i-castom-obv')
+const inpyt3 = document.querySelector('#i-castom-rad')
+const inpyt4 = document.querySelector('#i-castom-von')
+const inpyt5 = document.querySelector('#i-castom-text')
+const inpyt6 = document.querySelector('#i-castom-fn')
+const kaz_inpyt = document.querySelector('#ckokdepnyl')
+const form_fon = document.querySelector('#castom-fn')
+const tema1 = document.querySelector('#t-dark')
+const tema2 = document.querySelector('#t-default')
+const tema3 = document.querySelector('#t-fire')
+const tema4 = document.querySelector('#t-ocean')
+const tema5 = document.querySelector('#t-forest')
+const sekret = document.querySelector('#sekret')
+const knopki = document.querySelectorAll('.knopka')
+const inpyti = document.querySelectorAll('.inpyt_')
+// const sekr = document.querySelector('#nado')
+// const s_tema1 = document.createElement('button')
+// s_tema1.setAttribute('class', 'knopka')
+// s_tema1.setAttribute('id', 'st-ng')
+// s_tema1.textContent = 'новогодняя тема'
 
 // без понятия зачем нужны 2 разных функции с почти одинаковым действием(это можно было законтрить, но мне лень)
 
@@ -83,6 +113,9 @@ kal.addEventListener('click', () => {
             }
             else{    
                 sychka -= 100
+                lv1 += 1
+                newlvl1.textContent = `текущий уровень: ${lv1}`
+                level1.replaceWith(newlvl1)
                 truedengi.textContent = 'щас нужн денег: 500'
                 dengi.replaceWith(truedengi)
                 truetextik.textContent = sychka
@@ -97,6 +130,9 @@ kal.addEventListener('click', () => {
             }
             else{
                 sychka -= 500
+                lv1 += 1
+                newlvl1.textContent = `текущий уровень: ${lv1}`
+                level1.replaceWith(newlvl1)
                 truedengi.textContent = 'щас нужн денег: 1000'
                 dengi.replaceWith(truedengi)
                 truetextik.textContent = sychka
@@ -112,6 +148,9 @@ kal.addEventListener('click', () => {
             }
             else {
                 sychka -= 1000
+                lv1 += 1
+                newlvl1.textContent = `текущий уровень: ${lv1}`
+                level1.replaceWith(newlvl1)
                 truetextik.textContent = sychka
                 tekstik.replaceWith(truetextik)
                 cena = 1000
@@ -136,6 +175,9 @@ ponos.addEventListener('click', () => {
             }
             else{    
                 sychka -= 1000
+                lv2 += 1
+                newlvl2.textContent = `текущий уровень: ${lv2}`
+                level2.replaceWith(newlvl2)
                 truedenga.textContent = 'щас нужн денег: 5000'
                 dengi2.replaceWith(truedenga)
                 truetextik.textContent = sychka
@@ -154,6 +196,9 @@ ponos.addEventListener('click', () => {
                 clearInterval(pasivv1)
                 passiv2()
                 sychka -= 5000
+                lv2 += 1
+                newlvl2.textContent = `текущий уровень: ${lv2}`
+                level2.replaceWith(newlvl2)
                 truedenga.textContent = 'щас нужн денег: 10000'
                 dengi2.replaceWith(truedenga)
                 truetextik.textContent = sychka
@@ -170,6 +215,9 @@ ponos.addEventListener('click', () => {
             else{    
                 clearInterval(pasivv2)
                 sychka -= 10000
+                lv2 += 1
+                newlvl2.textContent = `текущий уровень: ${lv2}`
+                level2.replaceWith(newlvl2)
                 truedenga.textContent = 'щас нужн денег: 10000'
                 dengi2.replaceWith(truedenga)
                 truetextik.textContent = sychka
@@ -256,24 +304,308 @@ dep.addEventListener('click', () => {
     }
 })
 
+
+// РАНЬШЕ ЗДЕСЬ БЫЛ ГОВНОКОД
+// но я решил хоть немножко оптимизировать код (как бы это противоестественно не звучало). вообще, реализацией я вдохновился у нейронки (вдохновился, а не как это обычно бывает - полностью скопировал), хоть и идея мне пришла ко мне сама
+// я мог бы удалить весь этот лишний мусор, но, честно говоря, мне очень жалко все это удалять, учитывая сколько времени я на это потратил + много комментариев по всему этому просто канули бы в лету, так что я решил все это дело закомментировать. не думаю, что кто то реально будет все это читать, но все же..
+
+// почему то я сделал так, чтобы переменная cvet каждый раз пересоздавалась при ипользовании одной из этих функций. скорее всего, это было потому что иначе оно работать не будет. я надеюсь что это именно из за этого, а не из за того, насколько я конченный
+
+// фон кнопок
 fon.addEventListener('click', () => {
     let cvet = castom.i_kastom_fon.value
-    knopka.style.backgroundColor = cvet
-    kal.style.backgroundColor = cvet
-    ponos.style.backgroundColor = cvet
-    dep.style.backgroundColor = cvet
-    fon.style.backgroundColor = cvet
-    obv.style.backgroundColor = cvet
+    for(let i = 0; i < Object.keys(knopki).length; i++) {
+        knopki[i].style.backgroundColor = cvet
+    }
+    // knopka.style.backgroundColor = cvet
+    // kal.style.backgroundColor = cvet
+    // ponos.style.backgroundColor = cvet
+    // dep.style.backgroundColor = cvet
+    // fon.style.backgroundColor = cvet
+    // obv.style.backgroundColor = cvet
+    // rad.style.backgroundColor = cvet
+    // von.style.backgroundColor = cvet
+    // tekst.style.backgroundColor = cvet
+    // form_fon.style.backgroundColor = cvet
+    // tema1.style.backgroundColor = cvet
+    // tema2.style.backgroundColor = cvet
+    // tema3.style.backgroundColor = cvet
+    // tema4.style.backgroundColor = cvet
+    // tema5.style.backgroundColor = cvet
+    // sekret.style.backgroundColor = cvet
 })
 
+// обводка кнопок
 obv.addEventListener('click', () => {
     let cvet = castom.i_kastom_obvodka.value
-    knopka.style.borderColor = cvet
-    kal.style.borderColor = cvet
-    ponos.style.borderColor = cvet
-    dep.style.borderColor = cvet
-    fon.style.borderColor = cvet
-    obv.style.borderColor = cvet
+    for(let i = 0; i < Object.keys(knopki).length; i++) {
+        knopki[i].style.borderColor = cvet
+    }
+    // knopka.style.borderColor = cvet
+    // kal.style.borderColor = cvet
+    // ponos.style.borderColor = cvet
+    // dep.style.borderColor = cvet
+    // fon.style.borderColor = cvet
+    // obv.style.borderColor = cvet
+    // rad.style.borderColor = cvet
+    // von.style.borderColor = cvet
+    // tekst.style.borderColor = cvet
+    // form_fon.style.borderColor = cvet
+    // tema1.style.borderColor = cvet
+    // tema2.style.borderColor = cvet
+    // tema3.style.borderColor = cvet
+    // tema4.style.borderColor = cvet
+    // tema5.style.borderColor = cvet
+    // sekret.style.borderColor = cvet
+})
+
+// тут решил также сделать с переменной потому что если честно страшно что то менять в таком проекте
+
+// скругление кнопок
+rad.addEventListener('click', () => {
+    let radius = `${castom.i_kastom_radius.value}px`
+    for(let i = 0; i < Object.keys(knopki).length; i++) {
+        knopki[i].style.borderRadius = radius
+    }
+    // knopka.style.borderRadius = radius
+    // kal.style.borderRadius = radius
+    // ponos.style.borderRadius = radius
+    // dep.style.borderRadius = radius
+    // fon.style.borderRadius = radius
+    // obv.style.borderRadius = radius
+    // rad.style.borderRadius = radius
+    // von.style.borderRadius = radius
+    // tekst.style.borderRadius = radius
+    // form_fon.style.borderRadius = radius
+    // tema1.style.borderRadius = radius
+    // tema2.style.borderRadius = radius
+    // tema3.style.borderRadius = radius
+    // tema4.style.borderRadius = radius
+    // tema5.style.borderRadius = radius
+    // sekret.style.borderRadius = radius
+})
+
+// фон страницы
+von.addEventListener('click', () => {
+    let cvet = castom.i_castom_von.value
+    document.body.style.backgroundColor = cvet;
+})
+
+// цвет текста
+tekst.addEventListener('click', () => {
+    let cvet = castom.i_castom_text.value
+    document.body.style.color = cvet
+    for(let i = 0; i < Object.keys(knopki).length; i++) {
+        knopki[i].style.color = cvet
+    }
+    for(let i = 0; i < Object.keys(inpyti).length; i++) {
+        inpyti[i].style.color = cvet
+    }
+    // document.body.style.color = cvet
+    // knopka.style.color = cvet
+    // kal.style.color = cvet
+    // ponos.style.color = cvet
+    // dep.style.color = cvet
+    // fon.style.color = cvet
+    // obv.style.color = cvet
+    // rad.style.color = cvet
+    // von.style.color = cvet
+    // tekst.style.color = cvet
+    // form_fon.style.color = cvet
+    // tema1.style.color = cvet
+    // tema2.style.color = cvet
+    // tema3.style.color = cvet
+    // tema4.style.color = cvet
+    // tema5.style.color = cvet
+    // sekret.style.color = cvet
+    // inpyt1.style.color = cvet
+    // inpyt2.style.color = cvet
+    // inpyt3.style.color = cvet
+    // inpyt4.style.color = cvet
+    // inpyt5.style.color = cvet
+    // inpyt6.style.color = cvet
+    // kaz_inpyt.style.color = cvet
+    // kef.style.color = cvet
+})
+
+// фон полей
+form_fon.addEventListener('click', () => {
+    let cvet = castom.i_castom_fn.value
+    for(let i = 0; i < Object.keys(inpyti).length; i++) {
+        inpyti[i].style.backgroundColor = cvet
+    }
+    // inpyt1.style.backgroundColor = cvet
+    // inpyt2.style.backgroundColor = cvet
+    // inpyt3.style.backgroundColor = cvet
+    // inpyt4.style.backgroundColor = cvet
+    // inpyt5.style.backgroundColor = cvet
+    // inpyt6.style.backgroundColor = cvet
+    // kaz_inpyt.style.backgroundColor = cvet
+    // kef.style.backgroundColor = cvet
+})
+
+
+// функция для смены темы. какое же это адское хрючево, больно на это смотреть. справедливости ради, изначально я хотел это все копировать для каждой темы, но слава богу хотя бы здесь здравый смысл восторжествовал. когда нибудь, я обязательно перепишу этот код в нормальный. когда нибудь...
+// если что, комментарий сверху относится к старому коду. так что все-таки переписал
+function smena(fon_, obv_, rad_, fon_str, text_, fon_form) {
+    for(let i = 0; i < Object.keys(knopki).length; i++) {
+        knopki[i].style.backgroundColor = fon_
+    }
+    // knopka.style.backgroundColor = fon_
+    // kal.style.backgroundColor = fon_
+    // ponos.style.backgroundColor = fon_
+    // dep.style.backgroundColor = fon_
+    // fon.style.backgroundColor = fon_
+    // obv.style.backgroundColor = fon_
+    // rad.style.backgroundColor = fon_
+    // von.style.backgroundColor = fon_
+    // tekst.style.backgroundColor = fon_
+    // form_fon.style.backgroundColor = fon_
+    // tema1.style.backgroundColor = fon_
+    // tema2.style.backgroundColor = fon_
+    // tema3.style.backgroundColor = fon_
+    // tema4.style.backgroundColor = fon_
+    // tema5.style.backgroundColor = fon_
+    // sekret.style.backgroundColor = fon_
+
+    for(let i = 0; i < Object.keys(knopki).length; i++) {
+        knopki[i].style.borderColor = obv_
+    }
+    // knopka.style.borderColor = obv_
+    // kal.style.borderColor = obv_
+    // ponos.style.borderColor = obv_
+    // dep.style.borderColor = obv_
+    // fon.style.borderColor = obv_
+    // obv.style.borderColor = obv_
+    // rad.style.borderColor = obv_
+    // von.style.borderColor = obv_
+    // tekst.style.borderColor = obv_
+    // form_fon.style.borderColor = obv_
+    // tema1.style.borderColor = obv_
+    // tema2.style.borderColor = obv_
+    // tema3.style.borderColor = obv_
+    // tema4.style.borderColor = obv_
+    // tema5.style.borderColor = obv_
+    // sekret.style.borderColor = obv_
+
+    for(let i = 0; i < Object.keys(knopki).length; i++) {
+        knopki[i].style.borderRadius = `${rad_}px`
+    }
+    // knopka.style.borderRadius = `${rad_}px`
+    // kal.style.borderRadius = `${rad_}px`
+    // ponos.style.borderRadius = `${rad_}px`
+    // dep.style.borderRadius = `${rad_}px`
+    // fon.style.borderRadius = `${rad_}px`
+    // obv.style.borderRadius = `${rad_}px`
+    // rad.style.borderRadius = `${rad_}px`
+    // von.style.borderRadius = `${rad_}px`
+    // tekst.style.borderRadius = `${rad_}px`
+    // form_fon.style.borderRadius = `${rad_}px`
+    // tema1.style.borderRadius = `${rad_}px`
+    // tema2.style.borderRadius = `${rad_}px`
+    // tema3.style.borderRadius = `${rad_}px`
+    // tema4.style.borderRadius = `${rad_}px`
+    // tema5.style.borderRadius = `${rad_}px`
+    // sekret.style.borderRadius = `${rad_}px`
+
+    document.body.style.backgroundColor = fon_str
+
+    document.body.style.color = text_
+    for(let i = 0; i < Object.keys(knopki).length; i++) {
+        knopki[i].style.color = text_
+    }
+    for(let i = 0; i < Object.keys(inpyti).length; i++) {
+        inpyti[i].style.color = text_
+    }
+    // document.body.style.color = text_
+    // knopka.style.color = text_
+    // kal.style.color = text_
+    // ponos.style.color = text_
+    // dep.style.color = text_
+    // fon.style.color = text_
+    // obv.style.color = text_
+    // rad.style.color = text_
+    // von.style.color = text_
+    // tekst.style.color = text_
+    // form_fon.style.color = text_
+    // tema1.style.color = text_
+    // tema2.style.color = text_
+    // tema3.style.color = text_
+    // tema4.style.color = text_
+    // tema5.style.color = text_
+    // sekret.style.color = text_
+    // inpyt1.style.color = text_
+    // inpyt2.style.color = text_
+    // inpyt3.style.color = text_
+    // inpyt4.style.color = text_
+    // inpyt5.style.color = text_
+    // inpyt6.style.color = text_
+    // kaz_inpyt.style.color = text_
+    // kef.style.color = text_
+
+    for(let i = 0; i < Object.keys(inpyti).length; i++) {
+        inpyti[i].style.backgroundColor = fon_form
+    }
+    // inpyt1.style.backgroundColor = fon_form
+    // inpyt2.style.backgroundColor = fon_form
+    // inpyt3.style.backgroundColor = fon_form
+    // inpyt4.style.backgroundColor = fon_form
+    // inpyt5.style.backgroundColor = fon_form
+    // inpyt6.style.backgroundColor = fon_form
+    // kaz_inpyt.style.backgroundColor = fon_form
+    // kef.style.backgroundColor = fon_form
+}
+
+tema1.addEventListener('click', () => {
+    smena('black', 'white', '5', 'black', 'white', 'gray')
+})
+
+tema2.addEventListener('click', () => {
+    smena('', '', '', '', '', '')
+    for(let i = 0; i < Object.keys(knopki).length; i++) {
+        knopki[i].style.borderRadius = ''
+    }
+    // пришлось и тут наговнокодить, но тут как будто бы даже не во мне проблема, а в js, который не принимает значения без приписки px (господи как же я ненавижу этот язык)
+    // knopka.style.borderRadius = ''
+    // kal.style.borderRadius = ''
+    // ponos.style.borderRadius = ''
+    // dep.style.borderRadius = ''
+    // fon.style.borderRadius = ''
+    // obv.style.borderRadius = ''
+    // rad.style.borderRadius = ''
+    // von.style.borderRadius = ''
+    // tekst.style.borderRadius = ''
+    // form_fon.style.borderRadius = ''
+    // tema1.style.borderRadius = ''
+    // tema2.style.borderRadius = ''
+    // tema3.style.borderRadius = ''
+    // tema4.style.borderRadius = ''
+    // tema5.style.borderRadius = ''
+    // sekret.style.borderRadius = ''
+})
+
+tema3.addEventListener('click', () => {
+    smena('yellow', 'red', '5', 'orange', 'red', 'yellow')
+})
+
+tema4.addEventListener('click', () => {
+    smena('cyan', 'blue', '5', 'cyan', 'white', 'blue')
+})
+
+tema5.addEventListener('click', () => {
+    smena('#8c3a03', '#8c3a03', '5', 'green', '#5dfc00', '#8c3a03')
+})
+
+// секретные темы. выйдут в следующей обнове
+sekret.addEventListener('click', () => {
+    if(sychka < 1000000) {
+        alert('недостаточно денег')
+    }
+    else {
+        sychka -= 1000000
+        sekret.remove()
+        sekr.after(s_tema1)
+    }
 })
 
 // это украденный код ↓↓↓
