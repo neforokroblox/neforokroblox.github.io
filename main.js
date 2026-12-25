@@ -1,7 +1,7 @@
 var passiv1;
 var passiv2;
 let sychka = 0
-let mosh = 0
+let mosh = 1
 let cena = 100
 let cena2 = 1000
 let lv1 = 1;
@@ -45,6 +45,10 @@ const tema5 = document.querySelector('#t-forest')
 const sekret = document.querySelector('#sekret')
 const knopki = document.querySelectorAll('.knopka')
 const inpyti = document.querySelectorAll('.inpyt_')
+const sohranenie = document.querySelector('#soxr')
+const zagruzka = document.querySelector('#zagr')
+let kol_save = 0
+let passiv_;
 // const sekr = document.querySelector('#nado')
 // const s_tema1 = document.createElement('button')
 // s_tema1.setAttribute('class', 'knopka')
@@ -53,44 +57,53 @@ const inpyti = document.querySelectorAll('.inpyt_')
 
 // без понятия зачем нужны 2 разных функции с почти одинаковым действием(это можно было законтрить, но мне лень)
 
-const jsgovno = () => {
-    sychka++
-    truetextik.textContent = sychka
-    tekstik.replaceWith(truetextik)
-}
+// const jsgovno = () => {
+//     sychka++
+//     truetextik.textContent = sychka
+//     tekstik.replaceWith(truetextik)
+// }
 
-const jscal = () => {
-    sychka++
-    truetextik.textContent = sychka += mosh
-    tekstik.replaceWith(truetextik)
-}
+// я щас решил переписать код для уровней чтобы сохранения работали нормально и перечитав этот шедевр вообще не понял, как оно функционирует
+// const jscal = () => {
+//     sychka++
+//     truetextik.textContent = sychka += mosh
+//     tekstik.replaceWith(truetextik)
+// }
 
-const pasiv1 = () => {
-    sychka += 10
-    truetextik.textContent = sychka
-    tekstik.replaceWith(truetextik)
-}
+// const pasiv1 = () => {
+//     sychka += 10
+//     truetextik.textContent = sychka
+//     tekstik.replaceWith(truetextik)
+// }
 
-const pasiv2 = () => {
-    sychka += 100
-    truetextik.textContent = sychka
-    tekstik.replaceWith(truetextik)
-}
+// const pasiv2 = () => {
+//     sychka += 100
+//     truetextik.textContent = sychka
+//     tekstik.replaceWith(truetextik)
+// }
 
-const pasiv3 = () => {
-    sychka += 1000
-    truetextik.textContent = sychka
-    tekstik.replaceWith(truetextik)
-}
+// const pasiv3 = () => {
+//     sychka += 1000
+//     truetextik.textContent = sychka
+//     tekstik.replaceWith(truetextik)
+// }
 
 // эта конченная мразь не давала мне использовать clearInterval() пока я не сделал все эти махинации. худший язык программирования в моей жизни
 
-function passiv1() {
-    pasivv1 = setInterval(pasiv1, 1000)
-}
+// function passiv1() {
+//     pasivv1 = setInterval(pasiv1, 1000)
+// }
 
-function passiv2() {
-    pasivv2 = setInterval(pasiv2, 1000)
+// function passiv2() {
+//     pasivv2 = setInterval(pasiv2, 1000)
+// }
+
+function passiv(level, int) {
+    int = setInterval(() => {
+        sychka += level
+        truetextik.textContent = sychka
+        tekstik.replaceWith(truetextik)
+    }, 1000)
 }
 
 
@@ -101,133 +114,177 @@ function getRandomInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min; 
 }
 
-knopka.addEventListener('click', jsgovno)
+// все же мои руки дошли до того, чтобы переписать базовые механики + я немного (ну как немного, почти что полностью) преписал прогрессию, теперь надо больше гриндить
+
+knopka.addEventListener('click', () => {
+    sychka += mosh
+    truetextik.textContent = sychka
+    tekstik.replaceWith(truetextik)
+})
 
 kal.addEventListener('click', () => {
-    // адский говнокод
-    switch(cena) {
-        case 100:
-            if(sychka < cena){
-                alert('не хватает денег')
-                return;
-            }
-            else{    
-                sychka -= 100
-                lv1 += 1
-                newlvl1.textContent = `текущий уровень: ${lv1}`
-                level1.replaceWith(newlvl1)
-                truedengi.textContent = 'щас нужн денег: 500'
-                dengi.replaceWith(truedengi)
-                truetextik.textContent = sychka
-                tekstik.replaceWith(truetextik)
-                cena = 500
-                break;
-            }
-        case 500:
-            if(sychka < cena){
-                alert('не хватает денег')
-                return;
-            }
-            else{
-                sychka -= 500
-                lv1 += 1
-                newlvl1.textContent = `текущий уровень: ${lv1}`
-                level1.replaceWith(newlvl1)
-                truedengi.textContent = 'щас нужн денег: 1000'
-                dengi.replaceWith(truedengi)
-                truetextik.textContent = sychka
-                tekstik.replaceWith(truetextik)
-                cena = 1000
-                break;
-            }
-            
-        case 1000:
-            if(sychka < cena){
-                alert('не хватает денег')
-                return;
-            }
-            else {
-                sychka -= 1000
-                lv1 += 1
-                newlvl1.textContent = `текущий уровень: ${lv1}`
-                level1.replaceWith(newlvl1)
-                truetextik.textContent = sychka
-                tekstik.replaceWith(truetextik)
-                cena = 1000
-                break;
-            } 
-            
+    if (sychka < cena) {
+        alert('не хватает денег')
     }
-    
-    knopka.removeEventListener('click', jsgovno)
-    mosh++
-    knopka.addEventListener('click', jscal)
-
-    
+    else {
+        sychka -= cena
+        truetextik.textContent = sychka
+        tekstik.replaceWith(truetextik)
+        mosh += 1
+        cena = Math.floor(cena * 1.1)
+        truedengi.textContent = `щас нужн денег: ${cena}`
+        dengi.replaceWith(truedengi)
+        lv1 += 1
+        newlvl1.textContent = `текущий уровень: ${lv1}`
+        level1.replaceWith(newlvl1)
+    }
 })
 
 ponos.addEventListener('click', () => {
-    switch(cena2) {
-        case 1000:
-            if(sychka < cena2){
-                alert('не хватает денег')
-                return;
-            }
-            else{    
-                sychka -= 1000
-                lv2 += 1
-                newlvl2.textContent = `текущий уровень: ${lv2}`
-                level2.replaceWith(newlvl2)
-                truedenga.textContent = 'щас нужн денег: 5000'
-                dengi2.replaceWith(truedenga)
-                truetextik.textContent = sychka
-                tekstik.replaceWith(truetextik)
-                cena2 = 5000
-                passiv1()
-                break;
-            }
-        
-        case 5000:
-            if(sychka < cena2){
-                alert('не хватает денег')
-                return;
-            }
-            else{    
-                clearInterval(pasivv1)
-                passiv2()
-                sychka -= 5000
-                lv2 += 1
-                newlvl2.textContent = `текущий уровень: ${lv2}`
-                level2.replaceWith(newlvl2)
-                truedenga.textContent = 'щас нужн денег: 10000'
-                dengi2.replaceWith(truedenga)
-                truetextik.textContent = sychka
-                tekstik.replaceWith(truetextik)
-                cena2 = 10000
-                break;
-            }
-        
-            case 10000:
-                if(sychka < cena2){
-                alert('не хватает денег')
-                return;
-            }
-            else{    
-                clearInterval(pasivv2)
-                sychka -= 10000
-                lv2 += 1
-                newlvl2.textContent = `текущий уровень: ${lv2}`
-                level2.replaceWith(newlvl2)
-                truedenga.textContent = 'щас нужн денег: 10000'
-                dengi2.replaceWith(truedenga)
-                truetextik.textContent = sychka
-                tekstik.replaceWith(truetextik)
-                cena2 = 10000
-                setInterval(pasiv3, 1000)
-                break;
-            }
+    if (sychka < cena2) {
+        alert('не хватает денег')
+    }
+    else {
+        sychka -= cena2
+        truetextik.textContent = sychka
+        tekstik.replaceWith(truetextik)
+        lv2 += 1
+        newlvl2.textContent = `текущий уровень: ${lv2}`
+        level2.replaceWith(newlvl2)
+        cena2 = Math.floor(cena2 * 1.1)
+        truedenga.textContent = `щас нужн денег: ${cena2}`
+        dengi2.replaceWith(truedenga)
+        passiv(Math.floor(lv2 * 1.5), passiv_)
     }
 })
+
+// старый код
+
+// kal.addEventListener('click', () => {
+//     // адский говнокод
+//     switch(true) {
+//         case lv1 === 1:
+//             if(sychka < cena){
+//                 alert('не хватает денег')
+//                 return;
+//             }
+//             else{    
+//                 sychka -= 100
+//                 lv1 += 1
+//                 newlvl1.textContent = `текущий уровень: ${lv1}`
+//                 level1.replaceWith(newlvl1)
+//                 truedengi.textContent = 'щас нужн денег: 500'
+//                 dengi.replaceWith(truedengi)
+//                 truetextik.textContent = sychka
+//                 tekstik.replaceWith(truetextik)
+//                 cena = 500
+//                 break;
+//             }
+//         case lv1 === 2:
+//             if(sychka < cena){
+//                 alert('не хватает денег')
+//                 return;
+//             }
+//             else{
+//                 sychka -= 500
+//                 lv1 += 1
+//                 newlvl1.textContent = `текущий уровень: ${lv1}`
+//                 level1.replaceWith(newlvl1)
+//                 truedengi.textContent = 'щас нужн денег: 1000'
+//                 dengi.replaceWith(truedengi)
+//                 truetextik.textContent = sychka
+//                 tekstik.replaceWith(truetextik)
+//                 cena = 1000
+//                 break;
+//             }
+            
+//         case lv1 >= 3:
+//             if(sychka < cena){
+//                 alert('не хватает денег')
+//                 return;
+//             }
+//             else {
+//                 sychka -= 1000
+//                 lv1 += 1
+//                 newlvl1.textContent = `текущий уровень: ${lv1}`
+//                 level1.replaceWith(newlvl1)
+//                 truetextik.textContent = sychka
+//                 tekstik.replaceWith(truetextik)
+//                 cena = 1000
+//                 break;
+//             } 
+            
+//     }
+    
+//     knopka.removeEventListener('click', jsgovno)
+//     mosh++
+//     knopka.addEventListener('click', jscal)
+
+    
+// })
+
+// ponos.addEventListener('click', () => {
+//     switch(true) {
+//         case lv2 === 1:
+//             if(sychka < cena2){
+//                 alert('не хватает денег')
+//                 return;
+//             }
+//             else{    
+//                 sychka -= 1000
+//                 lv2 += 1
+//                 newlvl2.textContent = `текущий уровень: ${lv2}`
+//                 level2.replaceWith(newlvl2)
+//                 truedenga.textContent = 'щас нужн денег: 5000'
+//                 dengi2.replaceWith(truedenga)
+//                 truetextik.textContent = sychka
+//                 tekstik.replaceWith(truetextik)
+//                 cena2 = 5000
+//                 passiv1()
+//                 break;
+//             }
+        
+//         case lv2 === 2:
+//             if(sychka < cena2){
+//                 alert('не хватает денег')
+//                 return;
+//             }
+//             else{    
+//                 clearInterval(pasivv1)
+//                 passiv2()
+//                 sychka -= 5000
+//                 lv2 += 1
+//                 newlvl2.textContent = `текущий уровень: ${lv2}`
+//                 level2.replaceWith(newlvl2)
+//                 truedenga.textContent = 'щас нужн денег: 10000'
+//                 dengi2.replaceWith(truedenga)
+//                 truetextik.textContent = sychka
+//                 tekstik.replaceWith(truetextik)
+//                 cena2 = 10000
+//                 break;
+//             }
+        
+//         case lv2 >= 3:
+//             if(sychka < cena2){
+//                 alert('не хватает денег')
+//                 return;
+//             }
+//             else{    
+//                 clearInterval(pasivv2)
+//                 sychka -= 10000
+//                 lv2 += 1
+//                 newlvl2.textContent = `текущий уровень: ${lv2}`
+//                 level2.replaceWith(newlvl2)
+//                 truedenga.textContent = 'щас нужн денег: 10000'
+//                 dengi2.replaceWith(truedenga)
+//                 truetextik.textContent = sychka
+//                 tekstik.replaceWith(truetextik)
+//                 cena2 = 10000
+//                 setInterval(pasiv3, 1000)
+//                 break;
+//             }
+//     }
+// })
 
 dep.addEventListener('click', () => {
     let itog = forma.dep_kol.value
@@ -303,6 +360,9 @@ dep.addEventListener('click', () => {
         
     }
 })
+
+
+
 
 
 // РАНЬШЕ ЗДЕСЬ БЫЛ ГОВНОКОД
@@ -488,9 +548,18 @@ function smena(fon_, obv_, rad_, fon_str, text_, fon_form) {
     // tema5.style.borderColor = obv_
     // sekret.style.borderColor = obv_
 
-    for(let i = 0; i < Object.keys(knopki).length; i++) {
-        knopki[i].style.borderRadius = `${rad_}px`
+    if (rad_.includes('px')) {
+        console.log(1)
+        for(let i = 0; i < Object.keys(knopki).length; i++) {
+            knopki[i].style.borderRadius = rad_
+        } 
     }
+    else {
+        for(let i = 0; i < Object.keys(knopki).length; i++) {
+            knopki[i].style.borderRadius = `${rad_}px`
+        }
+    }
+    
     // knopka.style.borderRadius = `${rad_}px`
     // kal.style.borderRadius = `${rad_}px`
     // ponos.style.borderRadius = `${rad_}px`
@@ -565,6 +634,7 @@ tema2.addEventListener('click', () => {
     for(let i = 0; i < Object.keys(knopki).length; i++) {
         knopki[i].style.borderRadius = ''
     }
+    
     // пришлось и тут наговнокодить, но тут как будто бы даже не во мне проблема, а в js, который не принимает значения без приписки px (господи как же я ненавижу этот язык)
     // knopka.style.borderRadius = ''
     // kal.style.borderRadius = ''
@@ -596,17 +666,97 @@ tema5.addEventListener('click', () => {
     smena('#8c3a03', '#8c3a03', '5', 'green', '#5dfc00', '#8c3a03')
 })
 
-// секретные темы. выйдут в следующей обнове
-sekret.addEventListener('click', () => {
-    if(sychka < 1000000) {
-        alert('недостаточно денег')
+
+
+
+
+// не ожидал, что это будет настолько просто сделать, но сохранения готовы. теперь это уже можно действительно называть более-менее полноценной игрой
+
+// сохранение прогресса
+sohranenie.addEventListener('click', () => {
+    kol_save += 1
+    let s_data = {
+        d_kol: sychka,
+        lvl1: lv1,
+        lvl2: lv2,
+        cena_1: cena,
+        cena_2: cena2,
+        kast1: knopka.style.backgroundColor,
+        kast2: knopka.style.borderColor,
+        kast3: knopka.style.borderRadius,
+        kast4: document.body.style.backgroundColor,
+        kast5: knopka.style.color,
+        kast6: inpyt1.style.backgroundColor
+    }
+    let s_blob = new Blob([JSON.stringify(s_data, null, 2)], {type: 'application/json'})
+    let a = document.createElement('a')
+    let url = URL.createObjectURL(s_blob)
+    a.href = url
+    a.download = `save ${kol_save}.json`
+    a.click()
+    // по идее, можно удалять и без setTimeout, но нейронка сказала, что так надежнее, а кто я такой чтобы с ней спорить
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 100);
+})
+
+// загрузка сохранений
+zagruzka.addEventListener('change', async () => {
+    let file = zagruzka.files[0]
+    if(file.type === 'application/json') {
+        let z_save = await file.text()
+        let zagr_save = JSON.parse(z_save)
+        sychka = zagr_save.d_kol
+        truetextik.textContent = sychka
+        tekstik.replaceWith(truetextik)
+        smena(zagr_save.kast1, zagr_save.kast2, zagr_save.kast3, zagr_save.kast4, zagr_save.kast5, zagr_save.kast6)
+        if (zagr_save.kast3 === '') {
+            for(let i = 0; i < Object.keys(knopki).length; i++) {
+                knopki[i].style.borderRadius = ''
+            }
+        }
+        lv1 = 1
+        cena = 100
+        for(let i = 0; i < zagr_save.lvl1 - 1; i++) {
+            cena = Math.floor(cena * 1.1)
+            lv1++
+            mosh++
+        }
+        truedengi.textContent = `щас нужн денег: ${cena}`
+        dengi.replaceWith(truedengi)
+        newlvl1.textContent = `текущий уровень: ${lv1}`
+        level1.replaceWith(newlvl1)
+
+        lv2 = 1
+        cena2 = 1000
+        for(let i = 0; i < zagr_save.lvl2 - 1; i++) {
+            cena2 = Math.floor(cena2 * 1.1)
+            lv2++
+            passiv(Math.floor(lv2 * 1.5), passiv_)
+        }
+        newlvl2.textContent = `текущий уровень: ${lv2}`
+        level2.replaceWith(newlvl2)
+        truedenga.textContent = `щас нужн денег: ${cena2}`
+        dengi2.replaceWith(truedenga)
     }
     else {
-        sychka -= 1000000
-        sekret.remove()
-        sekr.after(s_tema1)
+        alert('загрузите json файл')
     }
+    
 })
+
+// секретные темы. выйдут в следующей обнове
+// не вышли... но когда-нибудь...
+// sekret.addEventListener('click', () => {
+//     if(sychka < 1000000) {
+//         alert('недостаточно денег')
+//     }
+//     else {
+//         sychka -= 1000000
+//         sekret.remove()
+//         sekr.after(s_tema1)
+//     }
+// })
 
 // это украденный код ↓↓↓
 // p.s. но подредаченный (было бы странно если бы нормальный человек давал такие названия переменным)
